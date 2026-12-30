@@ -34,16 +34,29 @@ function afiseaza() {
       }));
     }
 
-    const camp = document.createElement("input");
+        const camp = document.createElement("input");
     camp.placeholder = "Ce e stricat?";
-    const adauga = document.createElement("button");
-    adauga.textContent = "Notează";
-    adauga.addEventListener("click", () => {
+    const salveaza = document.createElement("button");
+    salveaza.textContent = "Notează";
+    salveaza.addEventListener("click", () => {
       const azi = new Date().toLocaleDateString("ro-RO");
       camere = adaugaProblema(camere, camera.id, camp.value, azi);
       afiseaza();
     });
-    card.append(camp, adauga);
+
+    const formular = document.createElement("div");
+    formular.hidden = true;
+    formular.append(camp, salveaza);
+
+    const deschide = document.createElement("button");
+    deschide.textContent = "+ Adaugă problema";
+    deschide.addEventListener("click", () => {
+      formular.hidden = false;
+      deschide.hidden = true;
+      camp.focus();
+    });
+
+    card.append(deschide, formular);
     lista.appendChild(card);
   }
 }
