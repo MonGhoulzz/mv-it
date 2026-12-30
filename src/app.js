@@ -1,4 +1,22 @@
-let camere = [];
+const CHEIE = "mv-it-camere";
+
+function incarca() {
+  try {
+    return JSON.parse(localStorage.getItem(CHEIE)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function salveazaDate() {
+  try {
+    localStorage.setItem(CHEIE, JSON.stringify(camere));
+  } catch {
+    alert("Nu am putut salva. Memoria poate fi plină.");
+  }
+}
+
+let camere = incarca();
 
 const input = document.getElementById("nume-camera");
 const buton = document.getElementById("adauga");
@@ -15,6 +33,7 @@ function creeazaRand(text, laStergere) {
 }
 
 function afiseaza() {
+  salveazaDate();
   lista.innerHTML = "";
   for (const camera of camere) {
     const card = document.createElement("section");
@@ -66,3 +85,4 @@ buton.addEventListener("click", () => {
   input.value = "";
   afiseaza();
 });
+afiseaza();
