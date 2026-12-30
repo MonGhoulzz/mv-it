@@ -32,6 +32,16 @@ function creeazaRand(text, laStergere) {
   return rand;
 }
 
+async function micsoreaza(fisier) {
+  const imagine = await createImageBitmap(fisier);
+  const scara = Math.min(1, 600 / Math.max(imagine.width, imagine.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = imagine.width * scara;
+  canvas.height = imagine.height * scara;
+  canvas.getContext("2d").drawImage(imagine, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.6);
+}
+
 function afiseaza() {
   salveazaDate();
   lista.innerHTML = "";
@@ -51,21 +61,32 @@ function afiseaza() {
         camere = stergeProblema(camere, camera.id, problema.id);
         afiseaza();
       }));
+       if (problema.poza) {
+        const img = document.createElement("img");
+        img.src = problema.poza;
+        img.alt = problema.descriere;
+        card.appendChild(img);
+      }
     }
 
-        const camp = document.createElement("input");
+    const camp = document.createElement("input");
     camp.placeholder = "Ce e stricat?";
+    const poza = document.createElement("input");
+    poza.type = "file";
+    poza.accept = "image/*";
+
     const salveaza = document.createElement("button");
     salveaza.textContent = "Notează";
-    salveaza.addEventListener("click", () => {
+    salveaza.addEventListener("click", async () => {
       const azi = new Date().toLocaleDateString("ro-RO");
-      camere = adaugaProblema(camere, camera.id, camp.value, azi);
+      const imagine = poza.files[0] ? await micsoreaza(poza.files[0]) : null;
+      camere = adaugaProblema(camere, camera.id, camp.value, azi, imagine);
       afiseaza();
     });
 
     const formular = document.createElement("div");
     formular.hidden = true;
-    formular.append(camp, salveaza);
+    formular.append(camp, poza, salveaza);
 
     const deschide = document.createElement("button");
     deschide.textContent = "+ Adaugă problema";
