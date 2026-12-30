@@ -10,12 +10,12 @@ function stergeCamera(camere, id) {
   return camere.filter((camera) => camera.id !== id);
 }
 
-function adaugaProblema(camere, idCamera, descriere, data) {
+function adaugaProblema(camere, idCamera, descriere, data, poza) {
   const curat = descriere.trim();
   if (curat === "") {
     return camere;
   }
-  const problema = { id: Date.now(), descriere: curat, data: data };
+  const problema = { id: Date.now(), descriere: curat, data: data, poza: poza };
   return camere.map((camera) =>
     camera.id === idCamera
       ? { ...camera, probleme: [...camera.probleme, problema] }

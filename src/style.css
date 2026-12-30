@@ -43,3 +43,5 @@ button {
 
 #camere p button { background: #b91c1c; }
 .titlu { font-weight: bold; }
+
+img { max-width: 100%; border-radius: 8px; margin-top: 8px; }
